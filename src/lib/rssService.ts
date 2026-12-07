@@ -5,7 +5,7 @@ import * as xml2js from 'xml2js';
 const PODCAST_RSS_FEEDS = [
 	// PODCASTS (Programas) - YouTube Playlists
 	{ url: 'https://www.youtube.com/watch?v=WUPkfxstdlI&list=PLR6ilCH2z2UjB_B9UxjHbyt4uZQzN1UhL', status: 'podcast' as const },
-	{ url: 'https://www.youtube.com/watch?v=u2wiG9Tv5I4&list=PLR6ilCH2z2UijukrGdUfzpF449rv7pBkJ', status: 'podcast' as const },
+	{ url: 'https://feeds.captivate.fm/por-tres-razones1/', status: 'podcast' as const },
 	{ url: 'https://www.youtube.com/watch?v=qjZAFkSQr8c&list=PLR6ilCH2z2UiBetZbuboVsDZAfbauo-5B', status: 'podcast' as const },
 
 	// PODCASTS (Programas) - Captivate
@@ -29,7 +29,7 @@ const PODCAST_CONFIG: { [url: string]: { description?: string; imageUrl?: string
 		imageUrl: '/assets/portadas/columbia-deportiva.avif'
 	},
 
-	'https://www.youtube.com/watch?v=u2wiG9Tv5I4&list=PLR6ilCH2z2UijukrGdUfzpF449rv7pBkJ': {
+	'https://feeds.captivate.fm/por-tres-razones1/': {
 		title: 'Por Tres Razones',
 		author: 'Evelyn Fachler',
 		description: 'El programa Por Tres Razones es un pilar de opinión conducido por la experimentada periodista Evelyn Fachler en Noticias Columbia. Se transmite en vivo de lunes a viernes a las 3:00 p.m. por la frecuencia 98.7 FM y plataformas digitales. El espacio se caracteriza por analizar el acontecer político y social desde una perspectiva cercana, priorizando el impacto humano sobre las cifras. Mediante entrevistas frontales con los protagonistas de la noticia, ofrece las herramientas necesarias para construir un criterio propio.',

@@ -49,21 +49,14 @@ export const AD_FORMAT_SIZES: Record<AdFormat, { width: number; height: number }
   '300x600': { width: 300, height: 600 },
 };
 
-// ─────────────────────────────────────────────────────────────────────────────
-// TODO: FECHAS DE LA CAMPAÑA ARi — COMPLETAR ANTES DE PUBLICAR.
-// Mientras sean `null` la campaña corre SIN LÍMITE: empieza en cuanto se
-// despliega y no termina sola. Formato: '2027-01-01T00:00:00-06:00'.
-// ─────────────────────────────────────────────────────────────────────────────
-const TODO_INICIO: string | null = null;
-const TODO_FIN: string | null = null;
-
 export const AD_CAMPAIGNS: AdCampaign[] = [
   {
     id: 'ari-2026',
     url: 'https://www.ariari.com/es',
     alt: 'ARi × Radio Columbia: ganá hasta $1,000 invertidos en tu cuenta. Unite al waitlist',
-    start: TODO_INICIO,
-    end: TODO_FIN,
+    // Del 15 de diciembre de 2026 al 15 de enero de 2027 inclusive.
+    start: '2026-12-15T00:00:00-06:00',
+    end: '2027-01-15T23:59:59-06:00',
     creatives: {
       '728x90': { src: '/ads/ari-2026/ari-728x90@2x.png' },
       '320x100': { src: '/ads/ari-2026/ari-320x100@2x.png' },

@@ -6,6 +6,7 @@ import Navbar from '@/components/Navbar';
 import Footer from '@/components/Footer';
 import FilterSidebar from '@/components/news/FilterSidebar';
 import NewsGrid from '@/components/news/NewsGrid';
+import AdSlot from '@/components/ads/AdSlot';
 import { FilterData } from '@/types/wordpress';
 import { Search } from 'lucide-react';
 
@@ -101,6 +102,7 @@ export default function NewsPage() {
     <>
       <div className="min-h-screen">
         <Navbar />
+        <AdSlot placement="header" className="mx-2 mb-4" />
         <Suspense fallback={<div />}> 
           <NewsContent
             title="Noticias"

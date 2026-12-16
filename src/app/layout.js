@@ -6,6 +6,7 @@ import RadioPlayer from '@/components/RadioPlayer'
 import Script from 'next/script'
 import SplashPage from '@/components/SplashPage'
 import { GoogleTagManager } from '@next/third-parties/google'
+import { buildAdGateScript } from '@/lib/ads'
 
 const inter = Inter({ subsets: ['latin'] })
 
@@ -91,6 +92,9 @@ export default function RootLayout({ children }) {
     <html lang="es-CR">
       <GoogleTagManager gtmId="GTM-TVF2TBQX" />
       <head>
+        {/* Oculta antes del primer pintado los espacios publicitarios fuera de
+            fecha; ver buildAdGateScript en src/lib/ads.ts. */}
+        <script id="ad-gate" dangerouslySetInnerHTML={{ __html: buildAdGateScript() }} />
         <Script
           src={`https://www.googletagmanager.com/gtag/js?id=${GA_MEASUREMENT_ID}`}
           strategy="afterInteractive"

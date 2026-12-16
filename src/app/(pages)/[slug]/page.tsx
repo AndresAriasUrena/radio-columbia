@@ -3,6 +3,7 @@ import Footer from '@/components/Footer';
 import NewsDetailClientWrapper from '@/components/news/NewsDetailClientWrapper';
 import RelatedNewsGrid from '@/components/news/RelatedNewsGrid';
 import WordPressLinkPreview from '@/components/news/WordPressLinkPreview';
+import AdSlot from '@/components/ads/AdSlot';
 import { notFound } from 'next/navigation';
 import dynamic from 'next/dynamic';
 import WordPressService from '@/lib/wordpressService';
@@ -59,6 +60,36 @@ function addHeadingIds(html: string) {
     });
 }
 
+const VOID_TAGS = new Set(['area', 'base', 'br', 'col', 'embed', 'hr', 'img', 'input', 'link', 'meta', 'source', 'track', 'wbr']);
+
+// Corta el contenido después del párrafo número `n` de primer nivel, para
+// intercalar el anuncio. Solo cuenta <p> que no estén dentro de otro elemento
+// (blockquote, listas, figure, embeds…), así el corte nunca deja HTML a medias.
+// Si la nota tiene `n` párrafos o menos, devuelve todo en la primera parte y
+// el anuncio queda al final.
+function splitAfterTopLevelParagraph(html: string, n: number): [string, string] {
+    const tagRe = /<!--[\s\S]*?-->|<(\/?)([a-zA-Z][\w-]*)\b[^>]*?(\/?)>/g;
+    let depth = 0;
+    let count = 0;
+    let cut = -1;
+    let match: RegExpExecArray | null;
+    while ((match = tagRe.exec(html))) {
+        const [, closing, rawName, selfClosing] = match;
+        if (!rawName) continue; // comentario
+        const name = rawName.toLowerCase();
+        if (closing) {
+            depth = Math.max(0, depth - 1);
+            if (depth === 0 && name === 'p' && ++count === n) cut = tagRe.lastIndex;
+        } else if (!VOID_TAGS.has(name) && !selfClosing) {
+            depth++;
+        }
+    }
+    if (cut === -1 || count <= n) return [html, ''];
+    return [html.slice(0, cut), html.slice(cut)];
+}
+
+const ARTICLE_PROSE_CLASSES = "prose prose-invert text-[#2F3037]/80 prose-a:text-[#2F3037]/70 prose-strong:text-[#2F3037] text-sm md:text-base [&_ul]:list-none [&_ul]:pl-0 [&_li]:before:content-['•'] [&_li]:before:text-[#01A299] [&_li]:before:mr-2 [&_li]:before:text-lg [&_li]:before:font-bold";
+
 function removeFeaturedImageFromContent(html: string, featuredImageUrl: string): string {
     if (!featuredImageUrl || featuredImageUrl === '/placeholder-news.jpg') {
         return html;
@@ -99,6 +130,7 @@ export default async function NewsDetailPage({ params }: { params: { slug: strin
 
     const contentWithoutFeaturedImage = removeFeaturedImageFromContent(post.content.rendered, featuredImage);
     const htmlWithIds = addHeadingIds(contentWithoutFeaturedImage);
+    const [contentBeforeAd, contentAfterAd] = splitAfterTopLevelParagraph(htmlWithIds, 2);
 
     const mainCategory = post._embedded?.['wp:term']?.[0]?.[0];
     const categoryId = mainCategory?.id;
@@ -119,6 +151,7 @@ export default async function NewsDetailPage({ params }: { params: { slug: strin
             <JsonLd data={newsSchema} />
             <WordPressLinkPreview />
             <Navbar />
+            <AdSlot placement="header" className="mx-2 mb-4" />
             <NewsDetailClientWrapper>
                 <div className="mx-auto relative">
                     <div className="flex flex-col lg:flex-row gap-4 lg:gap-16 font-outfit">
@@ -148,10 +181,15 @@ export default async function NewsDetailPage({ params }: { params: { slug: strin
                                     <div className="hidden lg:block text-left w-full lg:w-[20%]">
                                         <NewsSectionsSidebar html={htmlWithIds} />
                                     </div>
-                                    <article
-                                        className="w-full lg:w-[80%] prose prose-invert text-[#2F3037]/80 prose-a:text-[#2F3037]/70 prose-strong:text-[#2F3037] mx-auto text-left text-sm md:text-base [&_ul]:list-none [&_ul]:pl-0 [&_li]:before:content-['•'] [&_li]:before:text-[#01A299] [&_li]:before:mr-2 [&_li]:before:text-lg [&_li]:before:font-bold"
-                                        dangerouslySetInnerHTML={{ __html: htmlWithIds }}
-                                    />
+                                    {/* El anuncio va entre dos bloques de contenido y fuera
+                                        de .prose, cuyo estilo de img lo estiraría. */}
+                                    <article className="w-full lg:w-[80%] mx-auto text-left">
+                                        <div className={ARTICLE_PROSE_CLASSES} dangerouslySetInnerHTML={{ __html: contentBeforeAd }} />
+                                        <AdSlot placement="article-inline" className="my-6" />
+                                        {contentAfterAd && (
+                                            <div className={ARTICLE_PROSE_CLASSES} dangerouslySetInnerHTML={{ __html: contentAfterAd }} />
+                                        )}
+                                    </article>
                                 </div>
                             </div>
 

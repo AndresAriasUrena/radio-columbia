@@ -2,6 +2,7 @@
 
 import { useState, ReactNode } from 'react';
 import FilterSidebar from '@/components/news/FilterSidebar';
+import AdSlot from '@/components/ads/AdSlot';
 import { FilterData } from '@/types/wordpress';
 import { Search } from 'lucide-react';
 
@@ -37,7 +38,11 @@ export default function NewsDetailClientWrapper({ children }: NewsDetailClientWr
         </div>
 
         {/* Desktop sidebar */}
-        <div className="hidden xl:block">
+        <div className="hidden xl:flex xl:flex-col">
+          {/* Vertical 300×600, solo escritorio. Va arriba de los filtros para
+              que se vea al cargar; no es sticky porque el sidebar pasaría por
+              debajo al hacer scroll. */}
+          <AdSlot placement="article-rail" className="mt-4 mr-4" />
           <FilterSidebar
             onFilterChange={handleFilterChange}
             isMobileOpen={false}

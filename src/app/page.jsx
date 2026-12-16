@@ -7,6 +7,7 @@ import Footer from '@/components/Footer';
 import CategoryNewsGrid from '@/components/home/CategoryNewsGrid';
 import NewsGridWithImage from '@/components/home/NewsGridWithImage';
 import FilterSidebar from '@/components/news/FilterSidebar';
+import AdSlot from '@/components/ads/AdSlot';
 import { Search } from 'lucide-react';
 
 function HomeContent() {
@@ -104,6 +105,7 @@ export default function HomePage() {
     <>
       <div className="min-h-screen">
         <Navbar />
+        <AdSlot placement="header" className="mx-2 mb-4" />
         <Suspense fallback={<div />}> 
           <HomeContent />
         </Suspense>

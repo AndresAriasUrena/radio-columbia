@@ -51,8 +51,8 @@ export default function AdSlot({ placement, className = '' }: AdSlotProps) {
 
   // Impresión: al menos 50 % visible durante 1 s, una vez por montaje (cada
   // vista de página monta el espacio de nuevo).
-  const eventData = useRef({ campaign: '', ad_format: format });
-  eventData.current = { campaign: campaign?.id ?? '', ad_format: format };
+  const eventData = useRef({ ad_campaign: '', ad_format: format });
+  eventData.current = { ad_campaign: campaign?.id ?? '', ad_format: format };
   const hasCampaign = campaign !== null;
 
   useEffect(() => {

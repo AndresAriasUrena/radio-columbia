@@ -69,12 +69,13 @@ export function adHref(c: AdCampaign, format: AdFormat): string {
 /**
  * Envía el evento directo a GA4 con gtag, igual que el resto de la medición
  * del sitio (ver layout.js): el contenedor de GTM no tiene etiquetas.
- * `campaign` y `ad_format` deben estar registrados en GA4 como dimensiones
- * personalizadas de evento para poder usarlos en los reportes.
+ * `ad_campaign` y `ad_format` están registrados en GA4 como dimensiones
+ * personalizadas de evento. No usar `campaign`: gtag lo reserva para los
+ * datos de origen del tráfico (UTM).
  */
 export function pushAdEvent(
   event: 'ad_impression' | 'ad_click',
-  data: { campaign: string; ad_format: AdFormat },
+  data: { ad_campaign: string; ad_format: AdFormat },
 ): void {
   if (typeof window.gtag === 'function') {
     window.gtag('event', event, data);

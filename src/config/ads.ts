@@ -18,7 +18,7 @@ export interface AdCreative {
 }
 
 export interface AdCampaign {
-  /** Se usa como utm_campaign y en los eventos de GTM. */
+  /** Se usa como utm_campaign y en los eventos de GA4. */
   id: string;
   /** URL de destino, sin UTM (se agregan automáticamente). */
   url: string;

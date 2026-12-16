@@ -8,7 +8,8 @@ import {
 
 declare global {
   interface Window {
-    dataLayer?: Record<string, unknown>[];
+    dataLayer?: unknown[];
+    gtag?: (...args: unknown[]) => void;
   }
 }
 
@@ -65,12 +66,26 @@ export function adHref(c: AdCampaign, format: AdFormat): string {
   return url.toString();
 }
 
+/**
+ * Envía el evento directo a GA4 con gtag, igual que el resto de la medición
+ * del sitio (ver layout.js): el contenedor de GTM no tiene etiquetas.
+ * `campaign` y `ad_format` deben estar registrados en GA4 como dimensiones
+ * personalizadas de evento para poder usarlos en los reportes.
+ */
 export function pushAdEvent(
   event: 'ad_impression' | 'ad_click',
   data: { campaign: string; ad_format: AdFormat },
 ): void {
+  if (typeof window.gtag === 'function') {
+    window.gtag('event', event, data);
+    return;
+  }
+  // gtag todavía no se definió: se encola como lo haría gtag. gtag.js solo
+  // procesa objetos `arguments`, no arrays, por eso la función intermedia.
   window.dataLayer = window.dataLayer || [];
-  window.dataLayer.push({ event, ...data });
+  (function queue(..._args: unknown[]) {
+    window.dataLayer!.push(arguments);
+  })('event', event, data);
 }
 
 /**

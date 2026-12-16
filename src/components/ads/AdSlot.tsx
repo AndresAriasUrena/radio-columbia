@@ -98,7 +98,7 @@ export default function AdSlot({ placement, className = '' }: AdSlotProps) {
         rel="sponsored noopener noreferrer"
         onClick={() => pushAdEvent('ad_click', eventData.current)}
         data-ad-creative
-        className={`block overflow-hidden bg-[#1E305F]/5 ${BOX_CLASSES[placement]}`}
+        className={`block overflow-hidden rounded-2xl bg-[#1E305F]/5 ${BOX_CLASSES[placement]}`}
       >
         {placement === 'header' ? (
           <HeaderCreative campaign={campaign} />
@@ -196,6 +196,8 @@ function VideoCreative({ creative, alt }: { creative: AdCreative; alt: string })
     );
   }
 
+  // rounded-2xl también acá: Safari no siempre recorta un video en
+  // reproducción con el border-radius del contenedor.
   return (
     <video
       ref={videoRef}
@@ -209,7 +211,7 @@ function VideoCreative({ creative, alt }: { creative: AdCreative; alt: string })
       preload="none"
       role="img"
       aria-label={alt}
-      className="block w-full h-full object-cover"
+      className="block w-full h-full object-cover rounded-2xl"
     />
   );
 }
